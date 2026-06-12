@@ -1,0 +1,26 @@
+<!-- @dsCard group="Colors" viewport="700x250" name="Secondary — data palette" subtitle="Flat data/status punctuation only, navy text, never décor" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; background: var(--paper); }
+  .grid { border: 2px solid var(--border); }
+  .row { display: grid; grid-template-columns: 70px repeat(5, 1fr); }
+  .name { font: var(--text-caption); display: flex; align-items: center; padding: 0 8px; border-bottom: 1px solid var(--grid-line); border-right: 1px solid var(--grid-line); }
+  .row:last-child .name { border-bottom: none; }
+  .chip { height: 34px; display: flex; align-items: center; padding: 0 8px; box-sizing: border-box; font: var(--text-caption); color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="row"><div class="name">Lilac</div><div class="chip" style="background:#F5E9FF;"></div><div class="chip" style="background:#ECD2FF;"></div><div class="chip" style="background:#E2BCFF;"></div><div class="chip" style="background:#D9A5FF;"></div><div class="chip" style="background:#CF8FFF;">500</div></div>
+  <div class="row"><div class="name">Red</div><div class="chip" style="background:#FFDEDF;"></div><div class="chip" style="background:#FFBEBF;"></div><div class="chip" style="background:#FF9DA0;"></div><div class="chip" style="background:#FF7D80;"></div><div class="chip" style="background:#FF5C60;">500</div></div>
+  <div class="row"><div class="name">Orange</div><div class="chip" style="background:#FFE4D5;"></div><div class="chip" style="background:#FFC9AB;"></div><div class="chip" style="background:#FFAF82;"></div><div class="chip" style="background:#FF9458;"></div><div class="chip" style="background:#FF792E;">500</div></div>
+  <div class="row"><div class="name">Yellow</div><div class="chip" style="background:#FFF8DE;"></div><div class="chip" style="background:#FFF1BE;"></div><div class="chip" style="background:#FFEA9D;"></div><div class="chip" style="background:#FFE37D;"></div><div class="chip" style="background:#FFDC5C;">500</div></div>
+  <div class="row"><div class="name">Mint</div><div class="chip" style="background:#E5FCF4;"></div><div class="chip" style="background:#CAF9EA;"></div><div class="chip" style="background:#B0F6DF;"></div><div class="chip" style="background:#95F3D5;"></div><div class="chip" style="background:#7BF0CA;">500</div></div>
+  <div class="row"><div class="name">Blue</div><div class="chip" style="background:#E0ECFF;"></div><div class="chip" style="background:#C2D8FF;"></div><div class="chip" style="background:#A3C5FF;"></div><div class="chip" style="background:#85B1FF;"></div><div class="chip" style="background:#669EFF;">500</div></div>
+</div>
+</body>
+</html>

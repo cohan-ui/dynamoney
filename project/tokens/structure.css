@@ -1,0 +1,43 @@
+/* Dynamoney structure tokens — spacing, grid, radius, border, shadow, motion.
+   Depth = borders + hard 0-blur offset shadows. NO soft shadows, NO blur, ever. */
+
+:root {
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Grid */
+  --content-max: 1280px;
+  --gutter: 32px;          /* desktop; 16px mobile */
+
+  /* Radius — THE SINGLE SOFT CORNER (system signature).
+     Block elements round the TOP-LEFT corner only:
+       border-radius: var(--radius-block);
+     Tables, cells, rules, dividers stay fully sharp. */
+  --radius-tl: 12px;
+  --radius-block: var(--radius-tl) 0 0 0; /* shorthand for the signature */
+  --radius-sharp: 0;
+
+  /* Borders */
+  --border-w: 2px;          /* default structural border, always var(--border) ink */
+  --border-w-strong: 3px;   /* high-drama framing, var(--border-strong) black */
+
+  /* Elevation — hard offset shadow, 0 blur. A shadow MEANS pressable/liftable. */
+  --shadow-offset: 4px 4px 0 0 var(--ink);
+  --shadow-offset-lg: 6px 6px 0 0 var(--ink);
+  --shadow-accent: 4px 4px 0 0 var(--accent);
+
+  /* Motion — fast, mechanical, rare. Nothing bouncy, nothing drifting. */
+  --duration-fast: 80ms; /* @kind other */
+  --duration-base: 120ms; /* @kind other */
+  --duration-slow: 160ms; /* @kind other */
+  --ease-mech: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
+}

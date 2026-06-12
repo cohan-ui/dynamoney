@@ -1,0 +1,28 @@
+<!-- @dsCard group="Spacing" viewport="700x170" name="Focus & motion" subtitle="3px Electric Blue ring, 2px offset; 80–160ms mechanical motion" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px 28px; background: var(--paper); color: var(--ink); display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .focused {
+    font: var(--text-button); letter-spacing: var(--tracking-button);
+    border: 2px solid var(--border); border-radius: var(--radius-block);
+    background: var(--paper); padding: 14px 24px;
+    outline: 3px solid var(--focus-ring); outline-offset: 2px;
+  }
+  .swap { font: var(--text-button); letter-spacing: var(--tracking-button); border: 2px solid var(--border); border-radius: var(--radius-block); background: var(--paper); padding: 14px 24px; cursor: pointer; transition: background var(--duration-base) var(--ease-mech), color var(--duration-base) var(--ease-mech); }
+  .swap:hover { background: var(--ink); color: var(--ink-inverse); }
+  .timings { font: var(--text-caption); color: var(--ink-muted); display: flex; flex-direction: column; gap: 6px; padding-top: 8px; }
+</style>
+</head>
+<body>
+<button class="focused">Focus state</button>
+<button class="swap">Hover = state swap</button>
+<div class="timings">
+  <span>fast 80ms · base 120ms · slow 160ms</span>
+  <span>linear / sharp ease-out — no bounce, no drift, no ambient motion</span>
+</div>
+</body>
+</html>

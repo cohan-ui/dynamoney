@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x130" name="Status" subtitle="Flat fills, navy text, never colour-only" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; background: var(--paper); }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .status { border: 2px solid var(--border); padding: 12px; }
+  .swatch { height: 28px; margin-bottom: 8px; }
+  .label { font: var(--text-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+  .glyph { font-family: var(--font-mono); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="status"><div class="swatch" style="background:var(--success);"></div><div class="label"><span class="glyph">✓</span> Success · Mint</div></div>
+  <div class="status"><div class="swatch" style="background:var(--warning);"></div><div class="label"><span class="glyph">●</span> Warning · Yellow</div></div>
+  <div class="status"><div class="swatch" style="background:var(--error);"></div><div class="label"><span class="glyph">×</span> Error · Red</div></div>
+  <div class="status"><div class="swatch" style="background:var(--info);"></div><div class="label"><span class="glyph">i</span> Info · Blue</div></div>
+</div>
+</body>
+</html>

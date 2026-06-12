@@ -1,0 +1,23 @@
+<!-- @dsCard group="Spacing" viewport="700x200" name="Elevation & press" subtitle="Hard 0-blur offset shadow = pressable; press translates into it" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px 28px; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
+  .demo { height: 88px; background: var(--paper); border: 2px solid var(--border); border-radius: var(--radius-block); display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; font: var(--text-caption); }
+  .flat {}
+  .lift { box-shadow: var(--shadow-offset); }
+  .lift-lg { box-shadow: var(--shadow-offset-lg); }
+  .press { cursor: pointer; box-shadow: var(--shadow-offset); transition: transform var(--duration-fast) linear, box-shadow var(--duration-fast) linear; }
+  .press:active { transform: translate(4px, 4px); box-shadow: none; }
+</style>
+</head>
+<body>
+<div class="demo flat">static — flat</div>
+<div class="demo lift">4px — pressable</div>
+<div class="demo lift-lg">6px — modal/sheet</div>
+<div class="demo press">try pressing me</div>
+</body>
+</html>

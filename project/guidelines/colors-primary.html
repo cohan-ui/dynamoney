@@ -1,0 +1,32 @@
+<!-- @dsCard group="Colors" viewport="700x170" name="Primary — Navy & Electric Blue" subtitle="Ink ramp + the single hot accent" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; background: var(--paper); }
+  .ramp { display: grid; grid-template-columns: repeat(6, 1fr); border: 2px solid var(--border); margin-bottom: 12px; }
+  .ramp:last-child { margin-bottom: 0; }
+  .chip { height: 56px; display: flex; align-items: flex-end; padding: 6px 8px; box-sizing: border-box; font: var(--text-caption); }
+</style>
+</head>
+<body>
+<div class="ramp">
+  <div class="chip" style="background:#D3D1DA;">100</div>
+  <div class="chip" style="background:#A6A2B5;">200</div>
+  <div class="chip" style="background:#7A7491;color:#fff;">300</div>
+  <div class="chip" style="background:#4D456C;color:#fff;">400</div>
+  <div class="chip" style="background:#211747;color:#fff;">500 ink</div>
+  <div class="chip" style="background:#000;color:#fff;">true</div>
+</div>
+<div class="ramp">
+  <div class="chip" style="background:#DFD9FF;">100</div>
+  <div class="chip" style="background:#BEB3FF;">200</div>
+  <div class="chip" style="background:#9E8CFF;">300</div>
+  <div class="chip" style="background:#7D66FF;color:#fff;">400</div>
+  <div class="chip" style="background:#5D40FF;color:#fff;">500 accent</div>
+  <div class="chip" style="background:#4A33CC;color:#fff;">600 press</div>
+</div>
+</body>
+</html>

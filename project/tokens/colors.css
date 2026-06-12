@@ -1,0 +1,68 @@
+/* Dynamoney colour system — disciplined brutalism.
+   Mono base (Navy ink / White + Ice paper) + ONE Electric Blue accent per view.
+   Secondary palette is for DATA/STATUS only — flat fills, navy text, never décor.
+   No gradients, no blur, anywhere. */
+
+:root {
+  /* ── Raw ramps ───────────────────────────────────────────── */
+  /* Primary — Navy (ink / structure / authority) */
+  --navy-100: #D3D1DA;
+  --navy-200: #A6A2B5;
+  --navy-300: #7A7491;
+  --navy-400: #4D456C;
+  --navy-500: #211747;
+
+  /* Primary — Electric Blue (the single hot accent) */
+  --electric-100: #DFD9FF;
+  --electric-200: #BEB3FF;
+  --electric-300: #9E8CFF;
+  --electric-400: #7D66FF;
+  --electric-500: #5D40FF;
+  --electric-600: #4A33CC; /* pressed/active (confirmed, derived) */
+
+  /* Primary — Ice (secondary paper; brand naming runs dark-named-high) */
+  --ice-500: #DCE3EB;
+  --ice-400: #E3E9EF;
+  --ice-300: #EAEEF3;
+  --ice-200: #F1F4F7;
+  --ice-100: #F8F9FB;
+
+  /* Secondary — data / status / category ONLY (flat, navy text on top) */
+  --lilac-100: #F5E9FF; --lilac-200: #ECD2FF; --lilac-300: #E2BCFF; --lilac-400: #D9A5FF; --lilac-500: #CF8FFF;
+  --red-100: #FFDEDF;   --red-200: #FFBEBF;   --red-300: #FF9DA0;   --red-400: #FF7D80;   --red-500: #FF5C60;
+  --orange-100: #FFE4D5;--orange-200: #FFC9AB;--orange-300: #FFAF82;--orange-400: #FF9458;--orange-500: #FF792E;
+  --yellow-100: #FFF8DE;--yellow-200: #FFF1BE;--yellow-300: #FFEA9D;--yellow-400: #FFE37D;--yellow-500: #FFDC5C;
+  --mint-100: #E5FCF4;  --mint-200: #CAF9EA;  --mint-300: #B0F6DF;  --mint-400: #95F3D5;  --mint-500: #7BF0CA;
+  --blue-100: #E0ECFF;  --blue-200: #C2D8FF;  --blue-300: #A3C5FF;  --blue-400: #85B1FF;  --blue-500: #669EFF;
+
+  /* ── Semantic tokens ─────────────────────────────────────── */
+  /* Surfaces — base register */
+  --paper: #FFFFFF;          /* primary ground */
+  --paper-2: var(--ice-500); /* panels, wells, zebra rows */
+  --paper-3: var(--ice-100); /* faintest fill */
+
+  /* Ink */
+  --ink: var(--navy-500);    /* text, borders, structure — NOT pure black */
+  --ink-true: #000000;       /* reserved: max-contrast brutalist moments only */
+  --ink-inverse: #FFFFFF;    /* text on dark/accent grounds */
+  --ink-muted: var(--navy-300); /* secondary/meta text (AA on paper) */
+
+  /* Borders & structure — borders are INK, never grey */
+  --border: var(--navy-500);     /* default 2px structural border */
+  --border-strong: #000000;      /* 3px, high-drama framing only */
+  --grid-line: var(--navy-200);  /* visible layout grid / table rules */
+
+  /* The single hot accent */
+  --accent: var(--electric-500);
+  --accent-deep: var(--electric-600); /* pressed/active */
+  --on-accent: #FFFFFF;               /* accent fills are WHITE-labelled only (navy fails 2.85:1) */
+
+  /* Status — flat blocks, navy text, ALWAYS paired with a label/icon */
+  --success: var(--mint-500);
+  --warning: var(--yellow-500);
+  --error: var(--red-500);
+  --info: var(--blue-500);
+
+  /* Focus */
+  --focus-ring: var(--electric-500); /* 3px solid, 2px offset */
+}

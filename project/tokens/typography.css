@@ -1,0 +1,32 @@
+/* Dynamoney type system.
+   Haffer XH = the voice (display→UI). IBM Plex Mono = ALL figures, IDs, labels,
+   eyebrows, captions (tabular, right-aligned). Lora Medium Italic = ONE emphasised
+   key word per view, rarely. Never fake-bold: font-synthesis is disabled in base.css. */
+
+:root {
+  /* Families — Aptos/Georgia are the brand's MS-Office fallbacks */
+  --font-sans: "Haffer XH", "Aptos", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-serif: "Lora", "Georgia", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Scale (desktop px; clamp down ~25–35% at mobile) */
+  --text-display-xxl: 600 120px/104px var(--font-sans); /* hero type-as-graphic */
+  --text-display-xl: 600 88px/84px var(--font-sans);    /* section heroes, big stats */
+  --text-display-l: 500 64px/64px var(--font-sans);     /* feature titles */
+  --text-h1: 600 48px/52px var(--font-sans);
+  --text-h2: 500 36px/42px var(--font-sans);
+  --text-h3: 500 28px/34px var(--font-sans);
+  --text-h4: 500 20px/28px var(--font-sans);
+  --text-body-l: 400 19px/30px var(--font-sans);
+  --text-body: 400 17px/28px var(--font-sans);
+  --text-body-s: 400 15px/24px var(--font-sans);
+  --text-pullquote: 300 32px/40px var(--font-sans);
+  --text-button: 500 15px/16px var(--font-sans);        /* +0.02em tracking */
+  --text-eyebrow: 500 13px/16px var(--font-mono);       /* UPPERCASE, +0.08em */
+  --text-caption: 400 13px/18px var(--font-mono);       /* dates, refs, IDs */
+  --text-data: 500 17px/24px var(--font-mono);          /* figures — tabular-nums, right-aligned */
+
+  /* Tracking */
+  --tracking-eyebrow: 0.08em;
+  --tracking-button: 0.02em;
+}

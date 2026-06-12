@@ -1,0 +1,32 @@
+<!-- @dsCard group="Type" viewport="700x210" name="Mono — IBM Plex Mono" subtitle="ALL figures, IDs, labels, eyebrows, captions — tabular, right-aligned" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 20px 24px; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .eyebrow { font: var(--text-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+  .caption { font: var(--text-caption); color: var(--ink-muted); }
+  table { border-collapse: collapse; width: 100%; border: 2px solid var(--border); }
+  td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 14px; padding: 6px 10px; border-bottom: 1px solid var(--grid-line); }
+  td:last-child { text-align: right; font-weight: 500; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-family: var(--font-sans); }
+</style>
+</head>
+<body>
+<div class="stack">
+  <span class="eyebrow">Asset finance · Rate update</span>
+  <span class="eyebrow" style="color: var(--accent);">Step 02 — Business details</span>
+  <span class="caption">DM-88412 · Updated 12 Jun 2026 · 4 min read</span>
+  <span class="caption">ABN 12 345 678 901 · ACL 123456</span>
+</div>
+<table>
+  <tr><td>Balance</td><td>$182,440.00</td></tr>
+  <tr><td>Next repayment</td><td>$4,612.50</td></tr>
+  <tr><td>Rate</td><td>9.45%</td></tr>
+</table>
+</body>
+</html>

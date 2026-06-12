@@ -1,0 +1,22 @@
+<!-- @dsCard group="Spacing" viewport="700x190" name="Corner & borders" subtitle="The single soft corner: top-left 12px only; borders are ink" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 20px 24px; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
+  .demo { height: 96px; background: var(--paper-3); display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; font: var(--text-caption); }
+  .a { border: 2px solid var(--border); border-radius: var(--radius-block); }
+  .b { border: 2px solid var(--border); }
+  .c { border: 3px solid var(--border-strong); border-radius: var(--radius-block); }
+  .d { border: 1px solid var(--grid-line); }
+</style>
+</head>
+<body>
+<div class="demo a">block — 12px TL only</div>
+<div class="demo b">table/data — sharp</div>
+<div class="demo c">3px black — drama</div>
+<div class="demo d">1px grid-line rule</div>
+</body>
+</html>

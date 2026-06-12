@@ -1,0 +1,39 @@
+<!-- @dsCard group="Components" viewport="700x360" name="Forms" subtitle="Input, Select, Checkbox" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { background: var(--paper); margin: 0; padding: 20px 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; align-items: start; }
+  .checks { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { Input, Select, Checkbox } = window.DynamoneyDesignSystem_4b9ebb;
+function Card() {
+  return (
+    <div className="grid">
+      <Input label="Business name" placeholder="Registered trading name" />
+      <Input label="Amount requested" mono defaultValue="$240,000" hint="Up to $500,000 unsecured" />
+      <Select label="Product" options={["Business loan", "Asset finance", "Line of credit"]} />
+      <Input label="ABN" mono defaultValue="12 345" error="Enter an 11-digit ABN" />
+      <div className="checks">
+        <Checkbox label="I'm an accredited broker" defaultChecked />
+        <Checkbox label="Email me rate updates" />
+        <Checkbox label="Unavailable option" disabled />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Card />);
+</script>
+</body>
+</html>

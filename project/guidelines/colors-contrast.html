@@ -1,0 +1,36 @@
+<!-- @dsCard group="Colors" viewport="700x170" name="Contrast rules" subtitle="Ink and accent are both darks — never pair them" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; background: var(--paper); }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .pair { border: 2px solid var(--border); height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: var(--text-body-s); }
+  .verdict { font: var(--text-caption); padding-top: 6px; text-align: center; }
+  .ok::before { content: "✓ "; }
+  .no::before { content: "× "; color: var(--red-500); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div>
+    <div class="pair" style="background:var(--paper);color:var(--ink);">Navy on paper</div>
+    <div class="verdict ok">16.4:1 AAA</div>
+  </div>
+  <div>
+    <div class="pair" style="background:var(--accent);color:#fff;">White on accent</div>
+    <div class="verdict ok">5.76:1 AA</div>
+  </div>
+  <div>
+    <div class="pair" style="background:var(--accent);color:var(--ink);">Navy on accent</div>
+    <div class="verdict no">2.85:1 never</div>
+  </div>
+  <div>
+    <div class="pair" style="background:var(--ink);color:var(--accent);">Accent on navy</div>
+    <div class="verdict no">2.85:1 never</div>
+  </div>
+</div>
+</body>
+</html>

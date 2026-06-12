@@ -1,0 +1,66 @@
+<!-- @dsCard group="Broker portal" viewport="1280x820" name="Broker portal" subtitle="Deal pipeline, submit deal, commissions — the data-dense register" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamoney — Broker portal</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="PortalScreens.jsx"></script>
+<script type="text/babel">
+const { Badge } = window.DynamoneyDesignSystem_4b9ebb;
+
+function PortalApp() {
+  const [tab, setTab] = React.useState('Pipeline');
+  const [deals, setDeals] = React.useState(window.portalInitialDeals);
+  const [selected, setSelected] = React.useState(null);
+  const tabs = ['Pipeline', 'Submit deal', 'Commissions'];
+
+  const submitDeal = ({ client, amount, product }) => {
+    const ref = `DM-${88440 + deals.length}`;
+    setDeals([{ key: ref, ref, client, product, amountNum: 0, amount, rate: '—', updated: 'Just now', status: 'submitted' }, ...deals]);
+    setTab('Pipeline');
+    setSelected(ref);
+  };
+
+  return (
+    <div className="bp-shell">
+      <header className="bp-top">
+        <div className="bp-top__inner">
+          <a className="bp-top__logo" href="#" onClick={(e) => e.preventDefault()} aria-label="Dynamoney broker portal">
+            <img src="../../assets/logos/Dynamoney_Logo.svg" alt="Dynamoney" />
+          </a>
+          <nav className="bp-top__tabs" aria-label="Portal">
+            {tabs.map((t) => (
+              <button key={t} className={`bp-tab${tab === t ? ' bp-tab--active' : ''}`} onClick={() => setTab(t)}>{t}</button>
+            ))}
+          </nav>
+          <div className="bp-top__user">
+            <span>Acme Broking · J. Park</span>
+            <span className="bp-top__avatar">JP</span>
+          </div>
+        </div>
+      </header>
+      <main className="bp-main">
+        {tab === 'Pipeline' ? (
+          <PipelineScreen deals={deals} selected={selected} onSelect={setSelected} onClose={() => setSelected(null)} />
+        ) : tab === 'Submit deal' ? (
+          <SubmitDealScreen onSubmit={submitDeal} />
+        ) : (
+          <CommissionsScreen />
+        )}
+      </main>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<PortalApp />);
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!-- @dsCard group="Components" viewport="700x470" name="Cards" subtitle="ProductCard, DealCard" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { background: var(--paper); margin: 0; padding: 20px 24px; }
+  .layout { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
+  .deals { display: flex; flex-direction: column; gap: 12px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { ProductCard, DealCard } = window.DynamoneyDesignSystem_4b9ebb;
+function Card() {
+  return (
+    <div className="layout">
+      <ProductCard
+        category="Business loan"
+        title="Unsecured business loan"
+        description="Working capital without property security."
+        terms={[
+          { label: 'Amount', value: 'Up to $500K' },
+          { label: 'Term', value: '3–36 mo' },
+          { label: 'Decision', value: '4 hrs' },
+        ]}
+      />
+      <div className="deals">
+        <DealCard reference="DM-88412" applicant="Harbour & Sons Pty Ltd" product="Asset finance" amount="$240,000" status="approved" updated="2 hrs ago" />
+        <DealCard reference="DM-88419" applicant="Reidy Civil Group" product="Business loan" amount="$85,500" status="assessing" updated="today" />
+        <DealCard reference="DM-88431" applicant="Saltwater Cafe Co" product="Line of credit" amount="$60,000" status="declined" updated="yesterday" />
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Card />);
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Accent discipline" subtitle="One Electric Blue moment per view; inverted navy bands are events" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 16px; background: var(--paper); display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  .band { background: var(--ink); color: var(--ink-inverse); border: 2px solid var(--border); padding: 20px 24px; display: flex; align-items: baseline; gap: 24px; }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 500; font-size: 48px; line-height: 1; }
+  .lbl { font: var(--text-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; opacity: 0.7; }
+  .accent { background: var(--accent); color: var(--on-accent); border: 2px solid var(--border); border-radius: var(--radius-block); box-shadow: var(--shadow-offset); display: flex; flex-direction: column; justify-content: center; padding: 20px 24px; gap: 6px; }
+  .accent .num { font-size: 36px; }
+</style>
+</head>
+<body>
+<div class="band">
+  <div><div class="num">$1.4B</div><div class="lbl">Funded</div></div>
+  <div><div class="num">4 hrs</div><div class="lbl">Avg decision</div></div>
+</div>
+<div class="accent"><span class="num">9.45%</span><span class="lbl" style="opacity:1;">From — the accent moment</span></div>
+</body>
+</html>
