@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamoney — Broker portal</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles/portal.css">
+</head>
+<body>
+<div class="bp-shell">
+
+  <header class="bp-top">
+    <div class="bp-top__inner">
+      <a class="bp-top__logo" href="index.html" aria-label="Dynamoney broker portal">
+        <img src="assets/logos/Dynamoney_Logo.svg" alt="Dynamoney">
+      </a>
+      <nav class="bp-top__tabs" aria-label="Portal">
+        <button class="bp-tab bp-tab--active" data-tab="pipeline">Pipeline</button>
+        <button class="bp-tab" data-tab="submit">Submit deal</button>
+        <button class="bp-tab" data-tab="commissions">Commissions</button>
+      </nav>
+      <div class="bp-top__user">
+        <span>Acme Broking · J. Park</span>
+        <span class="bp-top__avatar">JP</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="bp-main">
+
+    <!-- ── Pipeline ─────────────────────────────────────────── -->
+    <div id="screen-pipeline">
+      <div class="bp-head">
+        <h1 class="bp-h1">Deal pipeline</h1>
+        <span class="bp-head__meta">FY26 · Q4 · Updated 12 Jun 2026 09:42</span>
+      </div>
+      <div class="bp-stats">
+        <div class="dm-stat dm-stat--sm">
+          <span class="dm-stat__value" id="stat-deals">5</span>
+          <span class="dm-stat__label">Deals in pipeline</span>
+        </div>
+        <div class="dm-stat dm-stat--sm">
+          <span class="dm-stat__value" id="stat-volume">$1.29M</span>
+          <span class="dm-stat__label">Active volume</span>
+        </div>
+        <div class="dm-stat dm-stat--sm">
+          <span class="dm-stat__value">4.2 hrs</span>
+          <span class="dm-stat__label">Avg decision</span>
+        </div>
+        <div class="dm-stat dm-stat--sm dm-stat--inverted">
+          <span class="dm-stat__value">$18,240</span>
+          <span class="dm-stat__label">Commissions YTD</span>
+        </div>
+      </div>
+      <div class="bp-filters" id="pipeline-filters"></div>
+      <div class="bp-layout" id="pipeline-layout">
+        <div class="dm-table-wrap">
+          <table class="dm-table dm-table--zebra">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Client</th>
+                <th>Product</th>
+                <th class="dm-table--num">Amount</th>
+                <th class="dm-table--num">Rate</th>
+                <th>Updated</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="pipeline-rows"></tbody>
+          </table>
+        </div>
+        <aside class="bp-detail" id="deal-detail" hidden>
+          <div class="bp-detail__head">
+            <h3 id="detail-client"></h3>
+            <button class="bp-x" id="detail-close" aria-label="Close detail">×</button>
+          </div>
+          <div class="bp-detail__body">
+            <div class="bp-detail__tags">
+              <span id="detail-badge"></span>
+              <span class="dm-tag" id="detail-ref"></span>
+            </div>
+            <dl>
+              <dt>Product</dt><dd class="bp-detail__dd-sans" id="detail-product"></dd>
+              <dt>Amount</dt><dd id="detail-amount"></dd>
+              <dt>Rate</dt><dd id="detail-rate"></dd>
+              <dt>Updated</dt><dd id="detail-updated"></dd>
+            </dl>
+            <button class="dm-btn dm-btn--secondary dm-btn--sm">Upload documents</button>
+            <button class="dm-btn dm-btn--tertiary dm-btn--sm">Message credit team</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ── Submit deal ──────────────────────────────────────── -->
+    <div id="screen-submit" hidden>
+      <div class="bp-head"><h1 class="bp-h1">Submit a deal</h1></div>
+      <form class="bp-form" id="submit-form">
+        <span class="dm-eyebrow dm-eyebrow--framed">New deal</span>
+        <div class="dm-field">
+          <label class="dm-field__label" for="deal-client">Client business name</label>
+          <input class="dm-field__input" id="deal-client" placeholder="Registered trading name">
+        </div>
+        <div class="bp-form__row">
+          <div class="dm-select">
+            <label class="dm-select__label" for="deal-product">Product</label>
+            <div class="dm-select__wrap">
+              <select class="dm-select__control" id="deal-product">
+                <option>Business loan</option>
+                <option>Asset finance</option>
+                <option>Line of credit</option>
+              </select>
+              <span class="dm-select__chevron" aria-hidden="true">▾</span>
+            </div>
+          </div>
+          <div class="dm-field">
+            <label class="dm-field__label" for="deal-amount">Amount</label>
+            <input class="dm-field__input dm-field__input--mono" id="deal-amount" placeholder="$0">
+          </div>
+        </div>
+        <label class="dm-checkbox">
+          <input type="checkbox" class="dm-checkbox__input" checked>
+          <span class="dm-checkbox__box" aria-hidden="true"></span>
+          <span>Client consents to a credit check</span>
+        </label>
+        <button type="submit" class="dm-btn dm-btn--primary">Submit deal</button>
+      </form>
+    </div>
+
+    <!-- ── Commissions ──────────────────────────────────────── -->
+    <div id="screen-commissions" hidden>
+      <div class="bp-head">
+        <h1 class="bp-h1">Commissions</h1>
+        <button class="dm-btn dm-btn--secondary dm-btn--sm">Export CSV</button>
+      </div>
+      <div class="dm-table-wrap">
+        <table class="dm-table dm-table--rules">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th class="dm-table--num">Deals settled</th>
+              <th class="dm-table--num">Volume</th>
+              <th class="dm-table--num">Commission</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Jun 2026</td>
+              <td class="dm-table--num">2</td>
+              <td class="dm-table--num">$390,000</td>
+              <td class="dm-table--num">$5,850</td>
+              <td><span class="dm-badge dm-badge--warning"><span class="dm-badge__glyph" aria-hidden="true">●</span>Accruing</span></td>
+            </tr>
+            <tr>
+              <td>May 2026</td>
+              <td class="dm-table--num">4</td>
+              <td class="dm-table--num">$610,000</td>
+              <td class="dm-table--num">$9,150</td>
+              <td><span class="dm-badge dm-badge--success"><span class="dm-badge__glyph" aria-hidden="true">✓</span>Paid</span></td>
+            </tr>
+            <tr>
+              <td>Apr 2026</td>
+              <td class="dm-table--num">1</td>
+              <td class="dm-table--num">$216,000</td>
+              <td class="dm-table--num">$3,240</td>
+              <td><span class="dm-badge dm-badge--success"><span class="dm-badge__glyph" aria-hidden="true">✓</span>Paid</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/portal.js"></script>
+</body>
+</html>

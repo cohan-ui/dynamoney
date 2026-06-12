@@ -1,0 +1,43 @@
+/* Dynamoney base rules — minimal global resets that enforce the system. */
+
+* {
+  font-synthesis: none; /* mandatory: Haffer TRIAL files all report subfamily "Regular" */
+}
+
+/* The hidden attribute always wins, even over display rules on the class. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font: var(--text-body);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* Numbers are mono and tabular, always. Apply .data to any figure. */
+.data,
+[data-figure] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible focus on every interactive element — colour + structure */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--electric-100);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

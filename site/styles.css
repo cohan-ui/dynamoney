@@ -1,0 +1,7 @@
+/* Dynamoney — global CSS entry point. Imports only; all rules live in the imported files. */
+@import "styles/fonts.css";
+@import "styles/colors.css";
+@import "styles/typography.css";
+@import "styles/structure.css";
+@import "styles/base.css";
+@import "styles/components.css";
