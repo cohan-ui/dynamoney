@@ -32,18 +32,9 @@ In Claude Code on the web, `.claude/hooks/session-start.sh` installs this toolin
 
 ## Publishing
 
-The site is live at **https://cohan-ui.github.io/dynamoney/**, currently served from the
-`gh-pages` branch (a snapshot of `site/` at its root). That branch is **not auto-updated** —
-to publish changes either rebuild it (`git subtree split --prefix site -b gh-pages` then
-force-push) or, preferably, activate the parked Actions workflow for auto-deploy on push:
-
-```bash
-mkdir -p .github/workflows
-git mv .github/pages-workflow.yml.disabled .github/workflows/pages.yml
-# requires a token/login with the `workflow` scope to push
-```
-
-Then set the Pages source to "GitHub Actions" in repo Settings → Pages.
+The site is live at **https://cohan-ui.github.io/dynamoney/** and **auto-deploys**:
+`.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every push to `main`
+that touches `site/**`. No manual steps — just push to `main`.
 
 ## Caveats
 
