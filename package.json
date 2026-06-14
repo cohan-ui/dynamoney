@@ -1,0 +1,14 @@
+{
+  "name": "dynamoney-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tooling for previewing and verifying the Dynamoney static site. The site itself (site/) has no runtime dependencies — these are dev-only tools.",
+  "scripts": {
+    "serve": "http-server site -p 8080 -c-1 -o",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "playwright": "1.56.1"
+  }
+}
