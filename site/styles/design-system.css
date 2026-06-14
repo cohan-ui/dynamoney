@@ -1,0 +1,85 @@
+/* Dynamoney design-system documentation page — layout for specimen/reference content. */
+
+.ds-doc { background: var(--paper-3); }
+
+/* Sticky local nav under the site header */
+.ds-subnav { background: var(--paper); border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 40; }
+.ds-subnav__inner { max-width: var(--content-max); margin: 0 auto; padding: 0 var(--gutter); display: flex; gap: var(--space-5); height: 52px; align-items: center; overflow-x: auto; }
+.ds-subnav a { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); text-decoration: none; white-space: nowrap; padding: var(--space-1) 0; border-bottom: 2px solid transparent; }
+.ds-subnav a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+.ds-main { max-width: var(--content-max); margin: 0 auto; padding: var(--space-12) var(--gutter) var(--space-24); }
+
+/* Hero / intro */
+.ds-hero { padding-bottom: var(--space-12); border-bottom: 2px solid var(--border); margin-bottom: var(--space-16); }
+.ds-hero h1 { font: var(--text-display-l); font-size: clamp(40px, 6vw, 64px); line-height: 1; letter-spacing: -0.02em; margin: var(--space-4) 0 var(--space-6); }
+.ds-hero p { font: var(--text-body-l); max-width: 68ch; margin: 0 0 var(--space-4); }
+.ds-hero em { font-family: var(--font-serif); font-style: italic; font-weight: 500; }
+
+/* Section scaffolding */
+.ds-section { margin-bottom: var(--space-24); scroll-margin-top: 120px; }
+.ds-section__head { margin-bottom: var(--space-8); }
+.ds-section__head h2 { font: var(--text-h1); font-size: 40px; margin: var(--space-2) 0 var(--space-3); }
+.ds-section__head p { font: var(--text-body); color: var(--ink-muted); max-width: 64ch; margin: 0; }
+.ds-block { margin-bottom: var(--space-12); }
+.ds-block__title { font: var(--text-h4); margin: 0 0 var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--grid-line); }
+.ds-note { font: var(--text-body-s); color: var(--ink-muted); margin: var(--space-3) 0 0; max-width: 72ch; }
+.ds-note strong { color: var(--ink); }
+
+/* Colour swatches */
+.ds-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 2px solid var(--border); border-radius: var(--radius-block); overflow: hidden; }
+.ds-swatch { padding: var(--space-6) var(--space-4) var(--space-3); min-height: 96px; display: flex; flex-direction: column; justify-content: flex-end; border-right: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line); }
+.ds-swatch:nth-child(5n) { border-right: none; }
+.ds-swatch__name { font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.ds-swatch__hex { font-family: var(--font-mono); font-size: 11px; opacity: 0.75; text-transform: uppercase; }
+.ds-swatch--dark { color: var(--ink-inverse); }
+
+.ds-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); }
+.ds-token { border: 2px solid var(--border); border-radius: var(--radius-block); background: var(--paper); display: flex; flex-direction: column; }
+.ds-token__chip { height: 64px; border-bottom: 2px solid var(--border); }
+.ds-token__body { padding: var(--space-3) var(--space-4); }
+.ds-token__name { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+.ds-token__meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+
+/* Type specimens */
+.ds-type { border-top: 1px solid var(--grid-line); padding: var(--space-5) 0; display: grid; grid-template-columns: 200px 1fr; gap: var(--space-6); align-items: baseline; }
+.ds-type:last-child { border-bottom: 1px solid var(--grid-line); }
+.ds-type__meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+.ds-type__meta b { display: block; color: var(--ink); font-size: 13px; }
+.ds-type__sample { min-width: 0; overflow: hidden; }
+
+/* Spacing scale */
+.ds-space-row { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--grid-line); }
+.ds-space-row:last-child { border-bottom: 1px solid var(--grid-line); }
+.ds-space-bar { background: var(--accent); height: 16px; }
+.ds-space-label { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); width: 160px; flex: none; }
+.ds-space-label b { color: var(--ink); }
+
+/* Generic spec demo surface */
+.ds-demo { border: 2px solid var(--border); border-radius: var(--radius-block); background: var(--paper); padding: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; }
+.ds-demo--col { flex-direction: column; align-items: flex-start; }
+.ds-demo--ice { background: var(--paper-2); }
+.ds-stack { display: flex; flex-direction: column; gap: var(--space-2); }
+.ds-stack__label { font: var(--text-caption); color: var(--ink-muted); }
+
+/* Components gallery cards */
+.ds-comp { border: 2px solid var(--border); border-radius: var(--radius-block); background: var(--paper); margin-bottom: var(--space-8); }
+.ds-comp__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-4) var(--space-6); border-bottom: 2px solid var(--border); }
+.ds-comp__head h3 { font: var(--text-h4); margin: 0; }
+.ds-comp__head code { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+.ds-comp__demo { padding: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; background: var(--paper-3); }
+.ds-comp__demo--block { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-6); align-items: start; }
+
+/* Shadow demo */
+.ds-shadow-box { width: 200px; height: 96px; border: 2px solid var(--border); border-radius: var(--radius-block); background: var(--paper); display: flex; align-items: center; justify-content: center; font: var(--text-caption); }
+.ds-shadow-box--offset { box-shadow: var(--shadow-offset); }
+.ds-shadow-box--accent { box-shadow: var(--shadow-accent); }
+
+/* Radius demo */
+.ds-radius-box { width: 140px; height: 96px; border: 2px solid var(--border); background: var(--paper-2); border-radius: var(--radius-block); display: flex; align-items: flex-start; justify-content: flex-start; padding: var(--space-2); font: var(--text-caption); }
+
+@media (max-width: 860px) {
+  .ds-swatches { grid-template-columns: repeat(2, 1fr); }
+  .ds-swatch:nth-child(5n) { border-right: 1px solid var(--grid-line); }
+  .ds-type { grid-template-columns: 1fr; gap: var(--space-2); }
+}

@@ -15,6 +15,7 @@ A self-contained static website plus the design-system handoff it was built from
 
 - `index.html` — marketing home (hero, stats, product cards, how-it-works, broker/borrower split, CTA, apply-overlay flow).
 - `portal.html` — broker portal (deal pipeline with filters + detail aside, submit-deal flow, commissions).
+- `design-system.html` — design-system documentation (colour palettes, type scale, spacing, corners, elevation, motion, live component gallery). Renders from the same token/component CSS as the product pages.
 - `styles.css` → `styles/` — token files (colors, typography, structure, fonts, base) + component + per-page CSS.
 - `js/` — `marketing.js` (apply overlay), `portal.js` (portal state).
 - `assets/` — logos (SVG) + self-hosted webfonts.
